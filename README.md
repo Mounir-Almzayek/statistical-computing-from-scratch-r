@@ -50,4 +50,24 @@ See [design notes](docs/design.md) for limitations and the remaining scope. This
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE.md](LICENSE.md).
+
+## Install as an R package
+
+```sh
+R CMD INSTALL .
+```
+```r
+library(scratchstats)
+```
+
+The expanded toolkit includes ridge, lasso and elastic net coordinate descent, PCA, GLS, random-intercept Gaussian profile ML, independent-prior Gibbs regression, classical split R-hat, approximate single-chain ESS, WAIC and posterior predictive simulation.
+
+```sh
+Rscript examples/real_data.R
+Rscript benchmarks/run.R
+R CMD build .
+R CMD check --no-manual scratchstats_*.tar.gz
+```
+
+See [mathematical methods](docs/methods.md). Generated metrics and figures are uploaded by CI when verification succeeds. The code is an AI-assisted educational portfolio project; review and reproduce the results before presenting it as personal proficiency. No external runtime dependencies.

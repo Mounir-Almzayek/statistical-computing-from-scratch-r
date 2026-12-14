@@ -1,0 +1,10 @@
+Package: scratchstats
+Type: Package
+Title: Statistical Computing from Scratch
+Version: 0.1.0
+Authors@R: person("Mounir Louay", "Almzayek", role = c("aut", "cre"), email = "171086291+Mounir-Almzayek@users.noreply.github.com")
+Description: Educational numerical linear algebra, regression, simulation, and Bayesian inference implemented explicitly in base R. Provides reproducible examples and reference checks for moderate-sized dense problems.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.0)
+Imports: stats

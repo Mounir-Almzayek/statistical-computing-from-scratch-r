@@ -1,4 +1,4 @@
-source("load.R")
+if (file.exists("load.R")) source("load.R") else library(scratchstats)
 near <- function(x,y,tol=1e-8) stopifnot(isTRUE(all.equal(x,y,tolerance=tol,check.attributes=FALSE)))
 rejects <- function(expr) stopifnot(inherits(try(force(expr),silent=TRUE),"try-error"))
 set.seed(42)
@@ -39,4 +39,5 @@ stopifnot(abs(mean(m$samples))<.1,abs(sd(m$samples)-1)<.1,m$acceptance_rate>0,m$
 rejects(beta_binomial(11,10)); rejects(sample_gamma(0,1))
 cat("All numerical, statistical and input-contract checks passed.\n")
 
-source("tests/extended.R")
+if (file.exists("tests/extended.R")) source("tests/extended.R")
+if (file.exists("tests/advanced.R")) source("tests/advanced.R")

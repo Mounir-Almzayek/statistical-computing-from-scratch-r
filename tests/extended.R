@@ -1,3 +1,8 @@
+if (!exists("near",mode="function")) {
+  if (file.exists("load.R")) source("load.R") else library(scratchstats)
+  near <- function(x,y,tol=1e-8) stopifnot(isTRUE(all.equal(x,y,tolerance=tol,check.attributes=FALSE)))
+  rejects <- function(expr) stopifnot(inherits(try(force(expr),silent=TRUE),"try-error"))
+}
 # Executed by tests/run.R after the shared assertions are defined.
 set.seed(172)
 a <- matrix(rnorm(24),6,4)

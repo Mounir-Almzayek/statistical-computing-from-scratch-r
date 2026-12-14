@@ -14,7 +14,7 @@ Implemented: LU, linear solving, inverse, signed log determinant, QR, Cholesky, 
 
 SVD returns only retained singular triplets, not a complete orthogonal basis. The cutoff and convergence criterion are intended for well-scaled moderate-sized problems. The beta CDF uses a continued fraction; very extreme shape parameters are not validated. Logistic IRLS rejects near-separation rather than claiming finite maximum-likelihood estimates. Bayesian linear regression draws independently from the conjugate posterior, not from an iterative Gibbs chain.
 
-Not yet implemented: rank-revealing QR, multivariate-response regression, mixed models, broader GLMs, numerical integration, full model selection, independent-prior Gibbs regression and comprehensive MCMC diagnostics. These are explicit extensions, not claimed capabilities.
+Additional implemented modules: penalized regression, PCA, GLS, bounded random-intercept ML, independent-prior Gibbs regression, split R-hat, approximate ESS, WAIC and posterior predictive simulation. Remaining scope: rank-revealing QR, multivariate-response regression, general mixed models and GLMs, numerical integration, full model selection, rank-normalized diagnostics and extreme numerical regimes. See methods.md for conventions.
 
 ## References
 

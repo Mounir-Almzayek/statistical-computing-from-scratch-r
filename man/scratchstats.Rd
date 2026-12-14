@@ -1,0 +1,62 @@
+\name{scratchstats}
+\alias{scratchstats}
+\alias{lu_factor}
+\alias{triangular_solve}
+\alias{linear_solve}
+\alias{matrix_inverse}
+\alias{matrix_logdet}
+\alias{householder_qr}
+\alias{cholesky_factor}
+\alias{fit_ols}
+\alias{predict_ols}
+\alias{vif_scores}
+\alias{log_gamma_scratch}
+\alias{normal_density}
+\alias{beta_density}
+\alias{sample_gamma}
+\alias{sample_dirichlet}
+\alias{sample_mvn}
+\alias{beta_binomial}
+\alias{sample_beta_posterior}
+\alias{empirical_interval}
+\alias{metropolis}
+\alias{symmetric_eigen}
+\alias{compact_svd}
+\alias{matrix_rank}
+\alias{sample_covariance}
+\alias{sample_correlation}
+\alias{mahalanobis_squared}
+\alias{sample_multinomial}
+\alias{sample_wishart}
+\alias{beta_cdf}
+\alias{student_t_cdf}
+\alias{student_t_two_sided}
+\alias{student_t_quantile}
+\alias{ols_inference}
+\alias{logistic_probability}
+\alias{fit_logistic}
+\alias{bayesian_linear}
+\alias{sample_bayesian_linear}
+\alias{fit_penalized}
+\alias{fit_ridge}
+\alias{fit_lasso}
+\alias{predict_penalized}
+\alias{fit_pca}
+\alias{transform_pca}
+\alias{fit_gls}
+\alias{fit_random_intercept}
+\alias{gibbs_regression}
+\alias{split_rhat}
+\alias{effective_sample_size}
+\alias{pointwise_log_likelihood}
+\alias{waic}
+\alias{posterior_predictive}
+\title{Statistical Computing from Scratch}
+\description{Educational base R routines for numerical linear algebra, regression, probability, multivariate analysis and Bayesian computation.}
+\details{See the repository README and mathematical methods documentation for algorithms, conventions, examples and limitations. The matrix routines accept finite numeric matrices, regression routines accept a predictor matrix and response vector, and simulation routines accept positive parameters and explicit sample sizes. Results are returned as numeric vectors, matrices or named lists. These routines are intended for learning and moderate-sized problems.}
+\examples{
+x <- matrix(c(1,2,3,4,5,6), ncol=1)
+y <- c(2,4,5,8,9,13)
+fit_ols(x,y)$coefficients
+beta_binomial(7,10,2,2)
+}

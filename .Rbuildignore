@@ -1,0 +1,11 @@
+^\.github$
+^\.gitignore$
+^\.Rbuildignore$
+^load\.R$
+^examples$
+^benchmarks$
+^docs$
+^output$
+^LICENSE\.md$
+^scratchstats.*\.tar\.gz$
+^scratchstats\.Rcheck$

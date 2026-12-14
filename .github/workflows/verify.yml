@@ -2,6 +2,7 @@ name: Base R verification
 on:
   push:
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -12,10 +13,26 @@ jobs:
       - name: Install base R
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends r-base-core
+          sudo apt-get install -y --no-install-recommends r-base-core r-base-dev
       - name: Run numerical and statistical checks
         run: Rscript tests/run.R
-      - name: Run reproducible analysis
-        run: Rscript examples/analysis.R
-      - name: Check report exists
-        run: test -s output/analysis.pdf
+      - name: Build and check R package
+        run: |
+          R CMD build .
+          R CMD check --no-manual --no-vignettes scratchstats_*.tar.gz
+          grep -q '^Status: OK' scratchstats.Rcheck/00check.log
+      - name: Run reproducible analyses and benchmarks
+        run: |
+          Rscript examples/analysis.R
+          Rscript examples/real_data.R
+          Rscript benchmarks/run.R
+          test -s output/analysis.pdf
+          test -s output/real_data.pdf
+          test -s output/mtcars_metrics.csv
+          test -s output/benchmark.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: statistical-results
+          path: |
+            output/
+            scratchstats.Rcheck/00check.log
