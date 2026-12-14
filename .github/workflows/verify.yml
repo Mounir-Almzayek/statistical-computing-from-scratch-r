@@ -30,6 +30,7 @@ jobs:
           test -s output/real_data.pdf
           test -s output/mtcars_metrics.csv
           test -s output/benchmark.csv
+          test -s output/waic_comparison.csv
       - uses: actions/upload-artifact@v4
         with:
           name: statistical-results

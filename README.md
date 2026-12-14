@@ -71,3 +71,11 @@ R CMD check --no-manual scratchstats_*.tar.gz
 ```
 
 See [mathematical methods](docs/methods.md). Generated metrics and figures are uploaded by CI when verification succeeds. The code is an AI-assisted educational portfolio project; review and reproduce the results before presenting it as personal proficiency. No external runtime dependencies.
+
+## Verified baseline
+
+[Verification run #2](https://github.com/Mounir-Almzayek/statistical-computing-from-scratch-r/actions/runs/49316263657) completed successfully, including all three test suites, R package build and check (Status: OK), PDF generation and benchmark artifacts.
+
+On the seeded mtcars holdout, RMSE was 2.849 MPG (OLS), 2.977 (ridge) and 2.887 (lasso). These are descriptive results for eight held-out observations; penalty values were fixed rather than tuned. On the three diagonally shifted random linear systems, relative solution error against base R ranged from 1.88e-16 to 3.66e-16. Timing at these small dimensions is often below the timer resolution, so these results do not imply performance superiority.
+
+The real-data example also generates a same-observation Bayesian WAIC comparison. Use the latest CI artifacts for its results and consult the high-variance flags before interpreting model differences.
