@@ -29,21 +29,25 @@ empirical_interval(sample_beta_posterior(posterior))
 
 | Module | Implemented capabilities |
 | --- | --- |
-| Linear algebra | Pivoted LU, triangular systems, inverse, signed log determinant, Householder QR, Cholesky |
-| Regression | QR-based OLS, prediction, standard errors, R-squared, leverage, Cook's distance, VIF |
-| Probability | Lanczos log gamma, normal/beta densities, gamma, Dirichlet and multivariate normal sampling |
-| Bayesian | Beta-binomial update, posterior draws, empirical intervals, scalar random-walk Metropolis |
+| Linear algebra | Pivoted LU, triangular systems, inverse, signed log determinant, Householder QR, Cholesky, symmetric eigen, compact SVD, rank |
+| Regression | QR-based OLS, prediction, standard errors, R-squared, leverage, Cook's distance, VIF, t-tests and confidence intervals, logistic IRLS |
+| Probability | Lanczos log gamma, normal/beta densities, gamma, Dirichlet, multinomial, Wishart and multivariate normal sampling, covariance and Mahalanobis distance |
+| Bayesian | Beta-binomial update, posterior draws, empirical intervals, scalar random-walk Metropolis, conjugate Bayesian regression |
 
 ## Design
 
 ```text
 R/                   Numerical kernels and shared contracts
-tests/run.R          Deterministic reference and seeded simulation checks
+tests/               Deterministic reference and seeded simulation checks
 examples/analysis.R End-to-end synthetic analysis and diagnostic plots
 docs/design.md      Numerical choices, limitations and references
 load.R              Explicit module loader
 ```
 
-No external packages are used. Standard R statistical solvers appear only in tests as reference oracles. Tests cover reconstruction, orthogonality, reference agreement, invalid inputs and sampling properties. No test result or accuracy benchmark is claimed until the suite is executed.
+No external packages are used. Standard R statistical solvers appear only in tests as reference oracles. Tests cover reconstruction, orthogonality, reference agreement, invalid inputs and sampling properties. GitHub Actions runs the checks and the example on pushes and pull requests. Consult the Actions tab for actual execution status; no benchmark is claimed.
 
 See [design notes](docs/design.md) for limitations and the remaining scope. This is an educational toolkit, not a production replacement for validated statistical libraries.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

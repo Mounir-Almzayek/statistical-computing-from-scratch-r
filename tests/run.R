@@ -38,3 +38,5 @@ m <- metropolis(function(x) -x*x/2,0,20000,1000)
 stopifnot(abs(mean(m$samples))<.1,abs(sd(m$samples)-1)<.1,m$acceptance_rate>0,m$acceptance_rate<1)
 rejects(beta_binomial(11,10)); rejects(sample_gamma(0,1))
 cat("All numerical, statistical and input-contract checks passed.\n")
+
+source("tests/extended.R")

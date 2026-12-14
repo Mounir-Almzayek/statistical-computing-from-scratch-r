@@ -10,9 +10,11 @@ The implementation uses only base R primitives and basic random generators. Refe
 
 ## Scope and next steps
 
-Implemented: LU, linear solving, inverse, signed log determinant, QR, Cholesky, OLS, prediction, influence diagnostics, VIF, normal and beta densities, gamma/Dirichlet/multivariate normal sampling, conjugate beta-binomial and scalar Metropolis.
+Implemented: LU, linear solving, inverse, signed log determinant, QR, Cholesky, symmetric eigen, compact one-sided Jacobi SVD, numerical rank, OLS, prediction, influence diagnostics, VIF, coefficient inference, logistic IRLS, normal and beta densities, gamma/Dirichlet/multivariate normal/multinomial/Wishart sampling, covariance and correlation, Mahalanobis distance, conjugate beta-binomial and Bayesian linear regression, and scalar Metropolis.
 
-Not yet implemented: eigen/SVD, rank-revealing QR, multivariate-response regression, Wishart and multinomial distributions, general GLMs, numerical integration and broader MCMC diagnostics. These are explicit extensions, not claimed capabilities.
+SVD returns only retained singular triplets, not a complete orthogonal basis. The cutoff and convergence criterion are intended for well-scaled moderate-sized problems. The beta CDF uses a continued fraction; very extreme shape parameters are not validated. Logistic IRLS rejects near-separation rather than claiming finite maximum-likelihood estimates. Bayesian linear regression draws independently from the conjugate posterior, not from an iterative Gibbs chain.
+
+Not yet implemented: rank-revealing QR, multivariate-response regression, mixed models, broader GLMs, numerical integration, full model selection, independent-prior Gibbs regression and comprehensive MCMC diagnostics. These are explicit extensions, not claimed capabilities.
 
 ## References
 
